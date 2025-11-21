@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome + To-Do App</title>
+
+  <!-- 🌈 Welcome Page CSS -->
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      min-height: 100vh;
+    }
+
+    /* Welcome overlay */
+    #welcomeOverlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg,#6a11cb,#2575fc,#00d4ff);
+      background-size: 300% 300%;
+      animation: gradientMove 6s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .welcome-box {
+      background: rgba(255,255,255,0.22);
+      padding: 45px 60px;
+      border-radius: 22px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      border: 2px solid rgba(255,255,255,0.4);
+      box-shadow: 0 8px 35px rgba(0,0,0,0.25);
+      animation: fadeIn 0.5s ease;
+      width: 80%;
+      max-width: 420px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-box h1 {
+      margin: 0;
+      font-size: 34px;
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .welcome-box p {
+      font-size: 18px;
+      margin: 14px 0 30px;
+      color: #eef3ff;
+      line-height: 1.5;
+    }
+
+    .welcome-box button {
+      padding: 14px 32px;
+      background: #ffffff;
+      color: #3366ff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 600;
+      transition: 0.25s;
+      box-shadow: 0 4px 14px rgba(255,255,255,0.4);
+    }
+
+    .welcome-box button:hover {
+      transform: scale(1.05);
+    }
+
+    /* 🌟 MAIN TO-DO PAGE STYLING */
+    .container {
+      width: 90%;
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 25px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      animation: slideUp 0.6s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity:0; transform: translateY(25px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    .container h2 {
+      text-align: center;
+      color: #ffffff;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      font-size: 26px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    #taskInput {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      background: rgba(255,255,255,0.8);
+    }
+
+    .input-row button {
+      padding: 12px 18px;
+      background: #00d4ff;
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .input-row button:hover {
+      transform: scale(1.06);
+      background: #12b6e6;
+    }
+
+    #taskList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #taskList li {
+      background: rgba(255,255,255,0.20);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.25s ease;
+      border-left: 5px solid #00d4ff;
+    }
+
+    #taskList li:hover {
+      transform: scale(1.02);
+      background: rgba(255,255,255,0.28);
+    }
+
+    #taskList span {
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: #d2d2d2 !important;
+    }
+
+    .actions button {
+      margin-left: 5px;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.25s;
+    }
+
+    .done-btn { background: #00ff9d; }
+    .edit-btn { background: #ffd000; }
+    .del-btn { background: #ff4e4e; color: white; }
+
+    .actions button:hover {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WELCOME OVERLAY -->
+  <div id="welcomeOverlay">
+    <div class="welcome-box">
+      <h1>Welcome ✨</h1>
+      <p>Your smart and clean To-Do app to organize tasks beautifully.</p>
+      <button id="enterBtn">Start Now →</button>
+    </div>
+  </div>
+
+  <!-- MAIN TO-DO SECTION -->
+  <div class="container">
+    <h2>Better To-Do App</h2>
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Add a task..." />
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <!-- JS -->
+  <script>
+    document.getElementById("enterBtn").onclick = () => {
+      document.getElementById("welcomeOverlay").style.display = "none";
+    };
+
+    function loadTasks() {
+      const saved = JSON.parse(localStorage.getItem("tasks")) || [];
+      saved.forEach(t => createTask(t.text, t.completed));
+    }
+
+    function saveTasks() {
+      const tasks = [];
+      document.querySelectorAll("li").forEach(li => {
+        tasks.push({
+          text: li.querySelector("span").innerText,
+          completed: li.classList.contains("completed")
+        });
+      });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function createTask(text, completed=false) {
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      span.innerText = text;
+      if(completed) span.classList.add("completed");
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const doneBtn = document.createElement("button");
+      doneBtn.className = "done-btn";
+      doneBtn.innerText = "Done";
+      doneBtn.onclick = () => { span.classList.toggle("completed"); saveTasks(); };
+
+      const editBtn = document.createElement("button");
+      editBtn.className = "edit-btn";
+      editBtn.innerText = "Edit";
+      editBtn.onclick = () => {
+        const newText = prompt("Edit task", span.innerText);
+        if(newText) { span.innerText = newText; saveTasks(); }
+      };
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "del-btn";
+      delBtn.innerText = "Delete";
+      delBtn.onclick = () => { li.remove(); saveTasks(); };
+
+      actions.append(doneBtn, editBtn, delBtn);
+      li.append(span, actions);
+      document.getElementById("taskList").appendChild(li);
+      saveTasks();
+    }
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      if(input.value.trim() !== "") {
+        createTask(input.value);
+        input.value = "";
+      }
+    }
+
+    loadTasks();
+  </script>
+</body>
+</html>
+
+
+
