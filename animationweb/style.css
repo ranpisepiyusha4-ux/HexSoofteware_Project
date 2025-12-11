@@ -1,0 +1,40 @@
+.shape-box {
+  position: relative;
+  width: 300px;  
+  height: 300px;
+  margin: 50px auto;
+}
+
+
+.circle, .square, .rectangle, .triangle {
+  position: absolute; 
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+.triangle {
+  width: 0;
+  height: 0;
+  border-left: 50px solid transparent;
+  border-right: 50px solid transparent;
+  border-bottom: 90px solid #4cc9f0;
+
+  animation: clockwise 8s linear infinite, spin 6s linear infinite;
+}
+
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+
+@keyframes clockwise {
+  0%   { transform: translate(-50%, -50%) translateX(0) translateY(-100px); }
+  25%  { transform: translate(-50%, -50%) translateX(100px) translateY(0); }
+  50%  { transform: translate(-50%, -50%) translateX(0) translateY(100px); }
+  75%  { transform: translate(-50%, -50%) translateX(-100px) translateY(0); }
+  100% { transform: translate(-50%, -50%) translateX(0) translateY(-100px); }
+}

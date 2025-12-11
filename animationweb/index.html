@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Shapes Learning</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Poppins",sans-serif;
+        }
+
+        body{
+            background:#0d0d0d;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        
+        .hero{
+            height:100vh;
+            width:100%;
+            background:linear-gradient(135deg,#ff4d6d,#6a4cff,#2ec4b6);
+            background-size:400% 400%;
+            animation:bgMove 10s infinite alternate ease-in-out;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            position:relative;
+            padding:20px;
+        }
+
+        .overlay{
+            position:absolute;
+            inset:0;
+            background:rgba(0,0,0,0.4);
+        }
+
+        .content{
+            position:relative;
+            z-index:2;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 35px;
+            background:white;
+            color:#333;
+            border-radius:30px;
+            text-decoration:none;
+            font-size:18px;
+            transition:0.3s ease;
+        }
+
+        .btn:hover{
+            transform:scale(1.1);
+            background:#ff4d6d;
+            color:white;
+        }
+
+        
+        .animate{
+            opacity:0;
+            transform:translateY(50px);
+            animation:fadeUp 1s forwards ease-out;
+        }
+
+        .delay1{animation-delay:0.4s;}
+        .delay2{animation-delay:0.8s;}
+        .delay3{animation-delay:1.2s;}
+        .delay4{animation-delay:1.6s;}
+        .delay5{animation-delay:2.0s;}
+        .delay6{animation-delay:2.4s;}
+        .delay7{animation-delay:2.8s;}
+
+        @keyframes fadeUp{
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes bgMove{
+            0%{background-position:left;}
+            100%{background-position:right;}
+        }
+
+        
+        .features{
+            padding:80px 20px;
+            text-align:center;
+        }
+
+        .feature-box{
+            margin:20px auto;
+            width:300px;
+            padding:20px;
+            background:#1a1a1a;
+            border-radius:15px;
+            font-size:20px;
+            transition:0.3s;
+        }
+
+        .feature-box:hover{
+            transform:scale(1.1);
+            background:#6a4cff;
+        }
+
+        
+        #shapes-section{
+            padding:100px 20px;
+            text-align:center;
+            background:#111;
+        }
+
+        .shapes-container{
+            margin-top:40px;
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:40px;
+        }
+
+        .shape-box{
+            background:#1a1a1a;
+            width:200px;
+            padding:30px;
+            border-radius:20px;
+            transition:0.3s;
+        }
+
+        .shape-box:hover{
+            transform:scale(1.1);
+            background:#6a4cff;
+        }
+
+        .shape{
+            margin:auto;
+            margin-bottom:20px;
+        }
+
+        
+        .circle{
+            width:80px;
+            height:80px;
+            background:#ff4d6d;
+            border-radius:50%;
+        }
+
+        
+        .square{
+            width:80px;
+            height:80px;
+            background:#2ec4b6;
+        }
+
+        
+        .rectangle{
+            width:110px;
+            height:60px;
+            background:#ffca3a;
+        }
+
+        
+        .triangle{
+            width:0;
+            height:0;
+            border-left:50px solid transparent;
+            border-right:50px solid transparent;
+            border-bottom:80px solid #4cc9f0;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+    </style>
+</head>
+<body>
+
+
+<section class="hero">
+    <div class="overlay"></div>
+
+    <div class="content">
+        <h1 class="animate delay1">Welcome to Maths Learning</h1>
+        <p class="animate delay2">Today we are learning Shapes with beautiful colours & animations!</p>
+        <a href="#shapes-section" class="btn animate delay3">Learn Shapes</a>
+    </div>
+</section>
+
+
+<section class="features">
+    <h2 class="animate delay4">What’s Inside?</h2>
+
+    <div class="feature-box animate delay5">Colourful Shapes</div>
+    <div class="feature-box animate delay6">Easy to Learn</div>
+    <div class="feature-box animate delay7">Smooth Animations</div>
+</section>
+
+
+<section id="shapes-section">
+    <h1 class="animate delay1">Introduction to Shapes</h1>
+
+    <div class="shapes-container">
+
+        <div class="shape-box animate delay2">
+            <div class="circle shape"></div>
+            <p>Circle</p>
+        </div>
+
+        <div class="shape-box animate delay3">
+            <div class="square shape"></div>
+            <p>Square</p>
+        </div>
+
+        <div class="shape-box animate delay4">
+            <div class="triangle shape"></div>
+            <p>Triangle</p>
+        </div>
+
+        <div class="shape-box animate delay5">
+            <div class="rectangle shape"></div>
+            <p>Rectangle</p>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>
